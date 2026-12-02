@@ -7,7 +7,7 @@
 <title>Пульт ведущего · Коза 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@600;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0A0612; --night2:#120B22; --surface:#191030; --surface2:#221643; --surface3:#2C1D55;
@@ -61,8 +61,7 @@ body{background:var(--night);color:var(--bone);font-family:'Golos Text',system-u
 .tag{font-size:10px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}
 .tag.ok{background:rgba(79,191,123,.18);color:#8FE7B4;border:1px solid rgba(79,191,123,.4)}
 .tag.warn{background:rgba(255,194,74,.16);color:#FFD98A;border:1px solid rgba(255,194,74,.4)}
-.tag.info{background:rgba(111,227,255,.14);color:#A9EEFF;border:1px solid rgba(111,227,255,.36)}
-input,select,textarea{font-family:'Golos Text',sans-serif;color:var(--bone);background:var(--night2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;width:100%;appearance:none}
+input,select{font-family:'Golos Text',sans-serif;color:var(--bone);background:var(--night2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;width:100%;appearance:none}
 input::placeholder{color:var(--dim)}
 input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,138,43,.16)}
 select{cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23FFC24A' stroke-width='2' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
@@ -80,7 +79,7 @@ select{cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='
 #syncPill i{width:8px;height:8px;border-radius:99px;background:var(--dim);flex:0 0 auto}
 #syncPill.live i{background:var(--moss);box-shadow:0 0 10px var(--moss);animation:pulse 2.2s infinite}
 #syncPill.queue i{background:var(--amber);box-shadow:0 0 10px var(--amber)}
-#syncPill.demo i{background:var(--frost);box-shadow:0 0 10px var(--frost)}
+#syncPill.local i{background:var(--frost);box-shadow:0 0 10px var(--frost)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 #snd{padding:8px 12px}
 #snd .dot{width:8px;height:8px;border-radius:99px;background:var(--lime);box-shadow:0 0 9px var(--lime)}
@@ -99,6 +98,21 @@ main{position:relative;z-index:2;max-width:1640px;margin:0 auto;padding:calc(var
 .pane{display:none}
 .pane.on{display:block;animation:rise .45s cubic-bezier(.2,.75,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.launch{border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,rgba(255,138,43,.12),rgba(255,61,139,.08) 45%,rgba(18,11,34,.9))}
+.launch::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;background:var(--acc);opacity:.14;filter:blur(40px)}
+.launch h2{font-family:'Unbounded',sans-serif;font-size:17px;margin:0 0 6px;font-weight:800;position:relative;z-index:2}
+.launch>p{margin:0 0 16px;color:var(--mist);font-size:13px;max-width:640px;position:relative;z-index:2}
+.lsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;position:relative;z-index:2}
+.lstep{border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(10,6,18,.5);display:flex;gap:11px}
+.lstep .n{width:28px;height:28px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:12px;background:rgba(247,240,227,.1);color:var(--mist)}
+.lstep.done .n{background:linear-gradient(140deg,var(--moss),var(--lime));color:#08130C}
+.lstep b{display:block;font-size:13.5px;margin-bottom:4px}
+.lstep small{display:block;font-size:11.5px;color:var(--slate);line-height:1.4;margin-bottom:9px}
+.lstep .btn{width:100%}
+.waiting{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--frost);font-weight:600}
+.waiting i{width:9px;height:9px;border-radius:99px;background:var(--frost);box-shadow:0 0 10px var(--frost);animation:pulse 1.6s infinite}
 
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .kpi{border:1px solid var(--line);border-radius:17px;padding:15px;background:linear-gradient(160deg,var(--surface),var(--night2));position:relative;overflow:hidden}
@@ -133,9 +147,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:2px solid var(
   border:1px solid var(--line);background:rgba(247,240,227,.04);color:var(--mist);cursor:pointer;transition:.18s}
 .view:hover{border-color:var(--acc);color:var(--bone)}
 .view.on{background:linear-gradient(100deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
-.view b{font-weight:700}
-.view span.x{width:18px;height:18px;border-radius:99px;display:grid;place-items:center;background:rgba(0,0,0,.22);font-size:12px;line-height:1}
-.view span.x:hover{background:var(--red);color:#fff}
+.view .x{width:18px;height:18px;border-radius:99px;display:grid;place-items:center;background:rgba(0,0,0,.22);font-size:12px;line-height:1}
+.view .x:hover{background:var(--red);color:#fff}
 
 .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
 .panel{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(170deg,var(--surface),var(--night2))}
@@ -194,8 +207,10 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
 .cbx{width:17px;height:17px;padding:0;border-radius:5px;border:1px solid var(--line);background:var(--night2);cursor:pointer;appearance:none;position:relative;flex:0 0 auto}
 .cbx:checked{background:linear-gradient(140deg,var(--frost),var(--violet));border-color:transparent}
 .cbx:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;border:solid #0A0612;border-width:0 2px 2px 0;transform:rotate(42deg)}
-.empty{padding:38px 20px;text-align:center;color:var(--slate);font-size:13.5px}
+.empty{padding:36px 20px;text-align:center;color:var(--slate);font-size:13.5px}
+.empty svg{width:46px;height:46px;margin:0 auto 12px;display:block;opacity:.75}
 .empty b{display:block;font-family:'Unbounded',sans-serif;font-size:15px;color:var(--mist);margin-bottom:6px}
+.empty .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 
 .queue{display:grid;gap:9px}
 .qitem{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);
@@ -203,7 +218,7 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
 .qitem:hover{border-color:var(--acc)}
 .qitem.drag{opacity:.4;border-style:dashed}
 .qitem.over{border-color:var(--lime);box-shadow:0 0 0 2px rgba(200,242,78,.3)}
-.qitem .grip{color:var(--dim);font-size:15px;letter-spacing:-2px;cursor:grab;flex:0 0 auto}
+.qitem .grip{color:var(--dim);font-size:15px;letter-spacing:-2px;flex:0 0 auto}
 .qitem .ord{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:11px;background:linear-gradient(140deg,var(--amber),var(--acc));color:#2A1400;flex:0 0 auto}
 .qitem .who{flex:1;min-width:0}
 .qitem .who b{font-size:13.5px;font-weight:600;display:block}
@@ -215,7 +230,7 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
 .cardsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
 .cc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--night2);transition:.22s}
 .cc:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 20px 40px -24px var(--acc)}
-.cc .prev{height:96px;position:relative;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.cc .prev{height:96px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between}
 .cc .prev .no{font-family:'Unbounded',sans-serif;font-weight:900;font-size:22px;line-height:1}
 .cc .prev .ttl{font-size:11px;font-weight:600;line-height:1.25;opacity:.9}
 .cc .prev .bar{height:5px;width:52%;border-radius:99px}
@@ -280,8 +295,6 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
   background:linear-gradient(100deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:99px;padding:10px 12px 10px 18px;
   box-shadow:0 20px 50px -20px #000;transition:transform .34s cubic-bezier(.3,.9,.3,1.2);font-size:13px}
 #undo.on{transform:translate(-50%,0)}
-.conf{position:fixed;width:9px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:cf 1.3s cubic-bezier(.2,.7,.4,1) forwards}
-@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr))}}
 
 @media(max-width:1080px){.grid2{grid-template-columns:1fr}}
 @media(max-width:720px){
@@ -314,7 +327,7 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
     <span><span class="bt">ПУЛЬТ ВЕДУЩЕГО</span><span class="bs">КОЗА 2027 · НАЙДИ ТОГО, КТО…</span></span>
   </a>
   <div class="sp"></div>
-  <button type="button" id="syncPill" class="demo"><i></i><span id="syncTxt">Демо-режим</span></button>
+  <button type="button" id="syncPill" class="local"><i></i><span id="syncTxt">Локально</span></button>
   <a class="btn sm" href="index.html" id="guestOpen">Карточка гостя</a>
   <button type="button" class="btn sm" id="snd" aria-pressed="true"><span class="dot"></span><span class="lbl">Звук</span></button>
 </nav>
@@ -328,8 +341,8 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
         <path d="M69 36c13-6 19-19 14-31-11 4-19 15-21 27" fill="none" stroke="#FFC24A" stroke-width="6" stroke-linecap="round"/>
       </svg>
       <h2>Пульт ведущего</h2>
-      <p>Введите PIN. В демо-режиме он <b style="color:var(--amber)">2027</b>.</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" aria-label="PIN">
+      <p>Введите PIN. По умолчанию <b style="color:var(--amber)">2027</b>.</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" aria-label="PIN">
       <button type="button" class="btn pri big" id="pinBtn">Войти</button>
     </div>
   </div>
@@ -353,11 +366,18 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
     </div>
 
     <div class="pane on" id="paneFeed">
+      <div class="launch" id="launch">
+        <h2>Запуск за три шага</h2>
+        <p>Пульт показывает только реальные ответы гостей. Подключи лист, раздавай ссылку — и лента начнёт заполняться сама.</p>
+        <div class="lsteps" id="lsteps"></div>
+      </div>
+
       <div class="kpis" id="kpis"></div>
+
       <div class="controls">
         <div class="ctl" style="grid-column:span 2;min-width:200px">
           <label for="fSearch">Поиск по имени, ответу, вопросу</label>
-          <input id="fSearch" type="search" placeholder="Марина, кот, Байкал…">
+          <input id="fSearch" type="search" autocomplete="off" placeholder="Марина, кот, Байкал…">
         </div>
         <div class="ctl"><label for="fStatus">Фильтр</label>
           <select id="fStatus"><option value="all">Все карточки</option><option value="p8">Главный приз · 8</option><option value="p5">Мандарин · 5–7</option><option value="low">Меньше 5</option><option value="queue">Не ушло в таблицу</option></select>
@@ -370,8 +390,8 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
         <div class="ctl"><label for="fRefresh">Автообновление, сек <var id="vRefresh">15</var></label><input id="fRefresh" type="range" min="5" max="60" step="5" value="15"></div>
         <div class="ctl"><label>Акцент пульта</label><div class="swatches" id="accents"></div></div>
         <div class="ctl">
-          <label class="sw" for="fFlow">Демо-поток гостей<input type="checkbox" id="fFlow" checked><i></i></label>
           <label class="sw" for="fSound">Звуковые сигналы<input type="checkbox" id="fSound" checked><i></i></label>
+          <label class="sw" for="fLive">Живая лента<input type="checkbox" id="fLive" checked><i></i></label>
         </div>
       </div>
 
@@ -431,9 +451,7 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
         <div class="panel">
           <h3>ГОТОВНОСТЬ К ПРИЗАМ</h3>
           <div class="kpis" id="prizeKpis" style="margin:0"></div>
-          <div class="note" style="margin-top:14px">
-            <b>Как считать на вечере:</b> мандарин — за 5 ответов, главный приз — за 8. Порядок в очереди можно менять прямо во время выдачи: ведущий видит, кто следующий, и не путается в именах.
-          </div>
+          <div class="note" style="margin-top:14px"><b>Как считать на вечере:</b> мандарин — за 5 ответов, главный приз — за 8. Порядок можно менять прямо во время выдачи.</div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
             <button type="button" class="btn sm pri" id="copyQueue">Скопировать список</button>
             <button type="button" class="btn sm dgr" id="clearQueue">Очистить очередь</button>
@@ -445,7 +463,7 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
     <div class="pane" id="paneCards">
       <div class="panel" style="margin-bottom:14px">
         <h3>РАЗДАЧА</h3>
-        <p class="note">Сорок разных наборов вопросов: десять тем, четыре варианта в каждой. Гость при каждом открытии получает новые вопросы и новый дизайн автоматически. Ссылка с номером нужна только если хочешь выдать конкретную карточку.</p>
+        <p class="note">Сорок разных наборов вопросов: десять тем, четыре варианта в каждой. При каждом открытии гость получает новые вопросы и новый дизайн автоматически. Ссылка с номером нужна, только если хочешь выдать конкретную карточку.</p>
         <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
           <button type="button" class="btn sm pri" id="copyAll">Скопировать все 40 ссылок</button>
           <button type="button" class="btn sm" id="copyPlain">Скопировать одну общую ссылку</button>
@@ -460,19 +478,20 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
           <h3>GOOGLE ТАБЛИЦА</h3>
           <div class="ctl" style="margin-bottom:12px">
             <label class="lb" for="setUrl">URL веб-приложения Apps Script</label>
-            <input id="setUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+            <input id="setUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
           </div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px">
             <button type="button" class="btn sm pri" id="saveUrl">Сохранить</button>
             <button type="button" class="btn sm" id="testUrl">Проверить связь</button>
             <button type="button" class="btn sm" id="pushAll">Выгрузить всё</button>
+            <button type="button" class="btn sm dgr" id="offUrl">Отключить</button>
           </div>
           <div id="connState" class="banner warn">—</div>
           <div class="note" style="margin-top:14px">
             <b>Подключение за 3 минуты:</b>
             <ol>
               <li>Создай Google Таблицу → «Расширения» → «Apps Script».</li>
-              <li>Вставь код справа и сохрани.</li>
+              <li>Вставь код справа и сохрани проект.</li>
               <li>«Развернуть» → «Новое развёртывание» → «Веб-приложение», выполнять «От моего имени», доступ «Все».</li>
               <li>Скопируй URL вида <b>…/exec</b> сюда и нажми «Сохранить».</li>
             </ol>
@@ -486,14 +505,13 @@ tbody tr.fresh{animation:fresh 1.8s ease-out}
       <div class="grid2" style="margin-top:14px">
         <div class="panel">
           <h3>НАСТРОЙКИ ПУЛЬТА</h3>
-          <div class="ctl" style="margin-bottom:12px"><label class="lb" for="setPin">PIN ведущего</label><input id="setPin" type="text" maxlength="8"></div>
+          <div class="ctl" style="margin-bottom:12px"><label class="lb" for="setPin">PIN ведущего</label><input id="setPin" type="text" maxlength="8" autocomplete="off"></div>
           <div class="ctl" style="margin-bottom:12px"><label class="lb" for="setGuests">Гостей на вечере</label><input id="setGuests" type="number" min="4" max="200"></div>
-          <label class="sw" for="setDemo" style="margin-bottom:12px">Демо-данные в ленте<input type="checkbox" id="setDemo" checked><i></i></label>
           <div style="display:flex;gap:9px;flex-wrap:wrap">
             <button type="button" class="btn sm pri" id="saveSettings">Сохранить</button>
-            <button type="button" class="btn sm" id="reseed">Пересобрать демо</button>
-            <button type="button" class="btn sm dgr" id="wipe">Очистить всё</button>
+            <button type="button" class="btn sm dgr" id="wipe">Очистить ленту</button>
           </div>
+          <div class="note" style="margin-top:14px">Очистка удаляет только локальную копию ленты. Строки в Google Таблице остаются — их можно перечитать кнопкой «Обновить».</div>
         </div>
         <div class="panel">
           <h3>ССЫЛКА ДЛЯ ГОСТЕЙ</h3>
@@ -557,7 +575,6 @@ const THEMES=[
 const CARD_COUNT=40;
 const themeOf=n=>THEMES[(n-1)%THEMES.length];
 function cardItems(n){const t=themeOf(n),rot=Math.floor((n-1)/THEMES.length),off=(rot*3)%t.i.length,o=[];for(let k=0;k<8;k++)o.push(t.i[(off+k)%t.i.length]);return o;}
-const ROSTER=["Марина К.","Артём С.","Лена В.","Паша Д.","Оля М.","Сергей Т.","Настя Р.","Игорь Б.","Катя Ж.","Дима Л.","Юля Н.","Рома Ф.","Света А.","Антон Г.","Вера П.","Кирилл Ш.","Таня Е.","Женя О.","Миша З.","Аня И.","Володя У.","Нина Я.","Гриша Ц.","Лиза Ч.","Стас Х.","Полина Э.","Тимур Ю.","Даша Щ.","Вадим К.","Оксана С.","Егор В.","Мила Д.","Саша Н.","Руслан А.","Ира Т.","Костя Б.","Наташа Р."];
 const HUES=["#FF8A2B","#FFC24A","#C8F24E","#6FE3FF","#FF3D8B","#9B6BFF","#4FBF7B","#E23A2E"];
 const FAM_PREVIEW=[
  {n:"Мандарин",p1:"#FFF6E9",p2:"#FFE0BA",ink:"#3E1E0C",a:"#F2701D",b:"#7FB03A"},
@@ -607,44 +624,24 @@ function doPost(e){
     return out({ok:true,saved:list.length});
   }catch(err){return out({ok:false,error:String(err)});}
 }`;
+const GOAT_EMPTY=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 34c14 0 25 10 25 25 0 16-11 28-25 32-14-4-25-16-25-32 0-15 11-25 25-25z" fill="#FF8A2B" opacity=".55"/><path d="M31 36C18 30 12 17 17 5c11 4 19 15 21 27" fill="none" stroke="#FFC24A" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M69 36c13-6 19-19 14-31-11 4-19 15-21 27" fill="none" stroke="#FFC24A" stroke-width="6" stroke-linecap="round" opacity=".55"/></svg>`;
 
 /* ===================== ХРАНИЛИЩЕ ===================== */
 const KEY="koza2027.app.v1";
-function seed(n){
-  const out=[],now=Date.now(),used={};
-  for(let i=0;i<n;i++){
-    let card=1+Math.floor(Math.random()*CARD_COUNT),g=0;
-    while(used[card]&&g++<60)card=1+Math.floor(Math.random()*CARD_COUNT);
-    used[card]=1;
-    const name=ROSTER[i%ROSTER.length],items=cardItems(card);
-    const count=3+Math.floor(Math.random()*6);
-    const finished=now-Math.floor(Math.random()*80*60000)-40000;
-    const duration=(3+Math.floor(Math.random()*15))*60+Math.floor(Math.random()*59);
-    const started=finished-duration*1000;
-    const pool=ROSTER.filter(x=>x!==name),answers=[];
-    for(let k=0;k<8;k++){
-      if(k<count){const who=pool.splice(Math.floor(Math.random()*pool.length),1)[0]||ROSTER[(k+3)%ROSTER.length];
-        answers.push({q:items[k],a:who,t:started+Math.floor((k+1)*duration*1000/(count+1))});}
-      else answers.push({q:items[k],a:"",t:0});
-    }
-    out.push({id:"seed"+i,name,card,answers,count,startedAt:started,finishedAt:finished,duration,
-      updatedAt:finished,synced:Math.random()>.12,source:"demo",design:FAM_PREVIEW[i%8].n});
-  }
-  return out.sort((a,b)=>b.finishedAt-a.finishedAt);
-}
+const DEF_SETTINGS={url:"",pin:"2027",guests:37,refresh:15,accent:"mandarin",density:12,sound:true,live:true};
 function load(){
   try{const raw=localStorage.getItem(KEY);
     if(raw){const p=JSON.parse(raw);
-      return{settings:Object.assign({url:"",pin:"2027",guests:37,refresh:15,demo:true,flow:true,accent:"mandarin",density:12,sound:true},p.settings||{}),
-        subs:Array.isArray(p.subs)?p.subs:[],views:Array.isArray(p.views)?p.views:[],prizeOrder:Array.isArray(p.prizeOrder)?p.prizeOrder:[],seq:p.seq||1};}
+      return{settings:Object.assign({},DEF_SETTINGS,p.settings||{}),subs:Array.isArray(p.subs)?p.subs:[],
+        views:Array.isArray(p.views)?p.views:[],prizeOrder:Array.isArray(p.prizeOrder)?p.prizeOrder:[],seq:p.seq||1};}
   }catch(e){}
-  const s=seed(22);
-  return{settings:{url:"",pin:"2027",guests:37,refresh:15,demo:true,flow:true,accent:"mandarin",density:12,sound:true},
-    subs:s,views:[{id:"v1",name:"Главный приз",f:{search:"",status:"p8",card:"all",sort:"fast"}}],
-    prizeOrder:s.filter(x=>x.count>=5).sort((a,b)=>b.count-a.count||a.duration-b.duration).map(x=>x.id),seq:100};
+  return{settings:Object.assign({},DEF_SETTINGS),subs:[],
+    views:[{id:"v1",name:"Главный приз · 8",f:{search:"",status:"p8",card:"all",sort:"fast"}},
+           {id:"v2",name:"Ждут мандарин",f:{search:"",status:"p5",card:"all",sort:"count"}}],
+    prizeOrder:[],seq:1};
 }
 let DB=load(),saveT=null;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}},100);}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}},80);}
 save();
 function nid(){DB.seq++;save();return "a"+Date.now().toString(36)+DB.seq.toString(36);}
 
@@ -667,12 +664,6 @@ function copy(text,msg){
   function fb(){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
     document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){toast("Скопируй вручную","warn");}ta.remove();}
 }
-function confetti(n){const c=HUES;for(let i=0;i<n;i++){const d=document.createElement("div");d.className="conf";
-  d.style.background=c[i%c.length];d.style.left=(46+Math.random()*8)+"vw";d.style.top="42vh";
-  d.style.setProperty("--dx",(Math.random()*420-210).toFixed(0)+"px");
-  d.style.setProperty("--dy",(-140-Math.random()*260).toFixed(0)+"px");
-  d.style.setProperty("--rr",(Math.random()*720-360).toFixed(0)+"deg");
-  document.body.appendChild(d);setTimeout(()=>d.remove(),1350);}}
 
 /* ===================== ЗВУК ===================== */
 let AC=null;
@@ -687,7 +678,7 @@ const sfx={tap(){blip(1150,.03,"sine",.03);},ping(){blip(1320,.12,"sine",.05,176
   prize(){[660,880,1100,1330].forEach((f,i)=>setTimeout(()=>blip(f,.19,"triangle",.08),i*76));},
   del(){blip(400,.09,"sine",.06,290);},err(){blip(200,.2,"sawtooth",.06,120);}};
 
-/* ===================== UI-СОСТОЯНИЕ ===================== */
+/* ===================== СОСТОЯНИЕ ===================== */
 let unlocked=false;
 let ui={search:"",status:"all",card:"all",sort:"count",lb:"count",sel:new Set(),pane:"feed",fresh:new Set(),view:null};
 
@@ -710,7 +701,7 @@ function pane(p){
   sfx.tap();
 }
 
-/* ===================== ФИЛЬТРЫ ===================== */
+/* ===================== РЕНДЕР ===================== */
 function filtered(){
   let l=DB.subs.slice();
   const q=ui.search.trim().toLowerCase();
@@ -730,13 +721,47 @@ function filtered(){
 }
 function renderAll(){
   if(!unlocked)return;
-  renderKpis();renderControls();renderViews();renderLeaderboard();renderChart();renderTable(filtered());syncPill();
+  renderLaunch();renderKpis();renderControls();renderViews();renderLeaderboard();renderChart();renderTable(filtered());syncPill();
   $("#aheadSub").textContent=DB.settings.url
     ?"Лист «Ответы» · автообновление каждые "+DB.settings.refresh+" с"
-    :"Демо-данные в этом браузере · подключи таблицу во вкладке «Таблица»";
+    :"Таблица не подключена · ответы видны только на этом устройстве";
   if(ui.pane==="cards")renderCards();
   if(ui.pane==="prize")renderQueue();
 }
+function renderLaunch(){
+  const connected=!!DB.settings.url,has=DB.subs.length>0;
+  $("#launch").style.display=has&&connected?"none":"";
+  $("#lsteps").innerHTML=`
+    <div class="lstep${connected?" done":""}">
+      <span class="n">${connected?"✓":"1"}</span>
+      <div style="flex:1;min-width:0">
+        <b>Подключить Google Таблицу</b>
+        <small>${connected?"Лист «Ответы» принимает ответы гостей.":"Apps Script, 3 минуты, код готов."}</small>
+        <button type="button" class="btn sm ${connected?"":"pri"}" data-go="setup">${connected?"Настройки таблицы":"Подключить"}</button>
+      </div>
+    </div>
+    <div class="lstep${connected?" done":""}">
+      <span class="n">2</span>
+      <div style="flex:1;min-width:0">
+        <b>Раздать ссылку гостям</b>
+        <small>Одна ссылка на всех: у каждого своя карточка и свой дизайн.</small>
+        <button type="button" class="btn sm" id="launchCopy">Скопировать ссылку</button>
+      </div>
+    </div>
+    <div class="lstep${has?" done":""}">
+      <span class="n">${has?"✓":"3"}</span>
+      <div style="flex:1;min-width:0">
+        <b>Смотреть ответы вживую</b>
+        <small>${has?"В ленте "+DB.subs.length+" карточек. Топ и призы считаются сами.":"Лента заполнится сама, как только гости начнут отправлять."}</small>
+        ${has?'<button type="button" class="btn sm" data-go="prize">Очередь призов</button>':'<span class="waiting"><i></i>ждём первого гостя</span>'}
+      </div>
+    </div>`;
+}
+$("#launch").addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");
+  if(go){pane(go.dataset.go);return;}
+  if(e.target.closest("#launchCopy"))copy(guestURL(0),"Ссылка для гостей скопирована");
+});
 function renderKpis(){
   const a=DB.subs,total=a.reduce((s,x)=>s+x.count,0);
   const avg=a.length?Math.round(a.reduce((s,x)=>s+x.duration,0)/a.length):0;
@@ -747,7 +772,7 @@ function renderKpis(){
     {v:total,l:"всего ответов",s:"в среднем "+(a.length?(total/a.length).toFixed(1):"0")+" на гостя",c:"#C8F24E"},
     {v:mmss(avg),l:"среднее время",s:"от старта до отправки",c:"#6FE3FF"},
     {v:p8,l:"главный приз · 8",s:p5+" ждут мандарин",c:"#FF3D8B"},
-    {v:q,l:"не ушло в таблицу",s:DB.settings.url?"очередь отправки":"демо-режим",c:q?"#FFC24A":"#4FBF7B"}
+    {v:q,l:"не ушло в таблицу",s:DB.settings.url?"очередь отправки":"таблица не подключена",c:q?"#FFC24A":"#4FBF7B"}
   ];
   $("#kpis").innerHTML=items.map(i=>`<div class="kpi" style="--kc:${i.c}"><b>${esc(i.v)}</b><span>${esc(i.l)}</span><small>${esc(i.s)}</small></div>`).join("");
 }
@@ -758,52 +783,47 @@ function renderControls(){
   $("#fSearch").value=ui.search;$("#fStatus").value=ui.status;$("#fSort").value=ui.sort;
   $("#fDensity").value=DB.settings.density;$("#vDensity").textContent=DB.settings.density;
   $("#fRefresh").value=DB.settings.refresh;$("#vRefresh").textContent=DB.settings.refresh;
-  $("#fFlow").checked=DB.settings.flow;$("#fSound").checked=DB.settings.sound;
+  $("#fSound").checked=DB.settings.sound;$("#fLive").checked=DB.settings.live;
   document.documentElement.style.setProperty("--rowpad",DB.settings.density+"px");
   $("#accents").innerHTML=ACCENTS.map(a=>`<button type="button" data-a="${a.id}" class="${DB.settings.accent===a.id?"on":""}" style="background:linear-gradient(120deg,${a.a},${a.b})" aria-label="${a.id}"></button>`).join("");
   $$("#lbMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===ui.lb));
   $$("thead th[data-sort]").forEach(th=>th.classList.toggle("sorted",th.dataset.sort===ui.sort));
 }
 function renderViews(){
-  $("#views").innerHTML=
-    `<span style="font-size:11px;color:var(--slate);letter-spacing:.08em">СОХРАНЁННЫЕ ВИДЫ</span>`+
+  $("#views").innerHTML=`<span style="font-size:11px;color:var(--slate);letter-spacing:.08em">СОХРАНЁННЫЕ ВИДЫ</span>`+
     DB.views.map(v=>`<span class="view${ui.view===v.id?" on":""}" data-v="${v.id}"><b>${esc(v.name)}</b><span class="x" data-del="${v.id}" title="Удалить">×</span></span>`).join("")+
     `<button type="button" class="btn sm" id="saveView">Сохранить текущий</button>`;
 }
 $("#views").addEventListener("click",e=>{
   const del=e.target.closest("[data-del]");
   if(del){
-    const v=DB.views.find(x=>x.id===del.dataset.del);
+    const v=DB.views.find(x=>x.id===del.dataset.del);if(!v)return;
     undoStore={type:"view",data:[v]};
     DB.views=DB.views.filter(x=>x.id!==del.dataset.del);
     if(ui.view===del.dataset.del)ui.view=null;
     save();renderViews();showUndo("Вид «"+v.name+"» удалён");sfx.del();return;
   }
   if(e.target.closest("#saveView")){
-    const name=(prompt("Название вида","Мой вид")||"").trim();
-    if(!name)return;
+    const name=(prompt("Название вида","Мой вид")||"").trim();if(!name)return;
     const v={id:nid(),name:name.slice(0,24),f:{search:ui.search,status:ui.status,card:ui.card,sort:ui.sort}};
     DB.views.push(v);ui.view=v.id;save();renderViews();toast("Вид сохранён");sfx.tap();return;
   }
   const chip=e.target.closest(".view");
-  if(chip){
-    const v=DB.views.find(x=>x.id===chip.dataset.v);if(!v)return;
-    Object.assign(ui,v.f);ui.view=v.id;renderAll();sfx.tap();
-  }
+  if(chip){const v=DB.views.find(x=>x.id===chip.dataset.v);if(!v)return;Object.assign(ui,v.f);ui.view=v.id;renderAll();sfx.tap();}
 });
 function renderLeaderboard(){
   let l=DB.subs.slice();
   if(ui.lb==="count")l.sort((a,b)=>b.count-a.count||a.duration-b.duration);
   else l.sort((a,b)=>(b.count-a.count)||(a.duration-b.duration));
   const top=l.slice(0,6),max=Math.max(1,...top.map(s=>s.count));
-  $("#leaderboard").innerHTML=top.map((s,i)=>{
+  $("#leaderboard").innerHTML=top.length?top.map((s,i)=>{
     const h=HUES[i%HUES.length];
     const w=ui.lb==="count"?(s.count/max*100):clamp(100-s.duration/18,12,100);
     return `<div class="lbrow p${i+1}" data-id="${esc(s.id)}" style="--lc:${h}">
       <span class="fb" style="width:${w}%"></span><span class="pos">${i+1}</span>
       <span class="nm">${esc(s.name)}<small>№${s.card} · ${mmss(s.duration)} · ${hhmm(s.finishedAt)}</small></span>
       <span class="sc">${s.count}/8</span></div>`;
-  }).join("")||`<div class="empty"><b>Пока пусто</b>Ответы появятся сразу после отправки.</div>`;
+  }).join(""):`<div class="empty">${GOAT_EMPTY}<b>Топ появится с первым ответом</b>Здесь будут лидеры по количеству ответов и по скорости.</div>`;
 }
 function renderChart(){
   const b=new Array(8).fill(0);
@@ -819,7 +839,7 @@ function renderChart(){
 function renderTable(list){
   $("#tbody").innerHTML=list.map(s=>{
     const dots=Array.from({length:8},(_,i)=>`<i class="${i<s.count?"f":""}"></i>`).join("");
-    const src=s.source==="sheet"?"из таблицы":(s.source==="demo"?"демо-гость":(s.source==="auto"?"автосохранение":"с телефона"));
+    const src=s.source==="sheet"?"из таблицы":(s.source==="auto"?"автосохранение":"с телефона");
     return `<tr data-id="${esc(s.id)}" class="${ui.sel.has(s.id)?"sel":""}${ui.fresh.has(s.id)?" fresh":""}">
       <td><input type="checkbox" class="cbx rowcb" data-id="${esc(s.id)}" ${ui.sel.has(s.id)?"checked":""} aria-label="Выбрать"></td>
       <td><div class="tname"><span class="av" style="background:${hue(s.name)}">${esc(initials(s.name))}</span>
@@ -831,11 +851,18 @@ function renderTable(list){
       <td>${s.synced?'<span class="tag ok">в листе</span>':'<span class="tag warn">очередь</span>'}</td>
       <td><button type="button" class="btn sm">→</button></td></tr>`;
   }).join("");
-  $("#tableEmpty").innerHTML=list.length?"":`<div class="empty"><b>Ничего не найдено</b>Сбрось поиск или фильтр.</div>`;
+  $("#tableEmpty").innerHTML=list.length?"":(DB.subs.length
+    ?`<div class="empty"><b>Ничего не найдено</b>Сбрось поиск или фильтр — и лента вернётся.</div>`
+    :`<div class="empty">${GOAT_EMPTY}<b>Ответов пока нет</b>Разошли ссылку гостям — карточки появятся здесь автоматически, с именем, временем и всеми восемью ответами.
+       <div class="row"><button type="button" class="btn sm pri" id="emptyCopy">Скопировать ссылку</button><button type="button" class="btn sm" id="emptySetup">Подключить таблицу</button></div></div>`);
   $("#tableCount").textContent=list.length+" из "+DB.subs.length+(ui.sel.size?" · выбрано "+ui.sel.size:"");
   $("#selAll").checked=list.length>0&&list.every(s=>ui.sel.has(s.id));
   ui.fresh.clear();
 }
+$("#tableEmpty").addEventListener("click",e=>{
+  if(e.target.closest("#emptyCopy"))copy(guestURL(0),"Ссылка для гостей скопирована");
+  if(e.target.closest("#emptySetup"))pane("setup");
+});
 $("#tbody").addEventListener("click",e=>{
   const cb=e.target.closest(".rowcb");
   if(cb){if(cb.checked)ui.sel.add(cb.dataset.id);else ui.sel.delete(cb.dataset.id);renderTable(filtered());return;}
@@ -849,15 +876,15 @@ $("#fCard").addEventListener("change",e=>{ui.card=e.target.value;ui.view=null;sf
 $("#fSort").addEventListener("change",e=>{ui.sort=e.target.value;ui.view=null;sfx.tap();renderAll();});
 $("#fDensity").addEventListener("input",e=>{DB.settings.density=+e.target.value;save();renderControls();});
 $("#fRefresh").addEventListener("input",e=>{DB.settings.refresh=+e.target.value;save();renderControls();resetRefresh();});
-$("#fFlow").addEventListener("change",e=>{DB.settings.flow=e.target.checked;save();});
 $("#fSound").addEventListener("change",e=>{DB.settings.sound=e.target.checked;save();syncSound();});
+$("#fLive").addEventListener("change",e=>{DB.settings.live=e.target.checked;save();resetRefresh();toast(e.target.checked?"Живая лента включена":"Автообновление выключено","info");});
 $("#accents").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;
   DB.settings.accent=b.dataset.a;save();accent();renderControls();sfx.tap();});
 $$("#lbMode button").forEach(b=>b.addEventListener("click",()=>{ui.lb=b.dataset.m;sfx.tap();renderLeaderboard();renderControls();}));
 $("#leaderboard").addEventListener("click",e=>{const r=e.target.closest(".lbrow");if(r)openDrawer(r.dataset.id);});
 $("#refreshBtn").addEventListener("click",()=>refresh(true));
 
-/* ===================== МАССОВЫЕ / UNDO ===================== */
+/* ===================== UNDO / МАССОВЫЕ ===================== */
 let undoStore=null,undoTimer=null;
 function showUndo(t){$("#undoTxt").textContent=t;$("#undo").classList.add("on");
   clearTimeout(undoTimer);undoTimer=setTimeout(()=>{$("#undo").classList.remove("on");undoStore=null;},7000);}
@@ -893,7 +920,7 @@ function openDrawer(id){
   $("#dS1").textContent=s.count+"/8";$("#dS2").textContent=mmss(s.duration);$("#dS3").textContent=prizeOf(s.count);
   $("#dAnswers").innerHTML=s.answers.map((a,i)=>`
     <div class="ans${a.a?"":" blank"}"><div class="q"><i>${i+1}</i><span>${esc(a.q)}</span></div>
-      <div class="a"><input type="text" data-i="${i}" value="${esc(a.a)}" placeholder="нет ответа" maxlength="40">
+      <div class="a"><input type="text" data-i="${i}" value="${esc(a.a)}" placeholder="нет ответа" autocomplete="off" autocorrect="off" spellcheck="false" data-form-type="other" maxlength="40">
       <span class="tm">${a.t?hhmmss(a.t):"—"}</span></div></div>`).join("");
   const sy=$("#dSync");sy.className="banner "+(s.synced?"ok":"warn");
   sy.textContent=s.synced?"Строка есть в листе «Ответы». Обновлено "+hhmmss(s.updatedAt)+".":"Ещё не в таблице. Нажми «В таблицу» или дождись автоотправки.";
@@ -928,14 +955,14 @@ function queueList(){
 }
 function renderQueue(){
   const l=queueList();
-  $("#queue").innerHTML=l.map((s,i)=>`
+  $("#queue").innerHTML=l.length?l.map((s,i)=>`
     <div class="qitem" draggable="true" data-id="${esc(s.id)}">
       <span class="grip">⠿</span><span class="ord">${i+1}</span>
       <span class="av" style="background:${hue(s.name)}">${esc(initials(s.name))}</span>
       <span class="who"><b>${esc(s.name)}</b><small>${s.count}/8 · ${mmss(s.duration)} · ${prizeOf(s.count)}</small></span>
       <span class="mv"><button type="button" data-mv="up" data-id="${esc(s.id)}" aria-label="Выше">↑</button>
       <button type="button" data-mv="down" data-id="${esc(s.id)}" aria-label="Ниже">↓</button></span>
-    </div>`).join("")||`<div class="empty"><b>Очередь пуста</b>Появится, как только кто-то наберёт 5 ответов.</div>`;
+    </div>`).join(""):`<div class="empty">${GOAT_EMPTY}<b>Очередь пуста</b>Появится, как только кто-то наберёт 5 ответов.</div>`;
   const p8=l.filter(s=>s.count>=8).length,p5=l.length-p8;
   $("#prizeKpis").innerHTML=[
     {v:l.length,l:"в очереди",s:"всего призов к выдаче",c:"#FF8A2B"},
@@ -946,8 +973,7 @@ function renderQueue(){
 }
 $("#queue").addEventListener("click",e=>{
   const b=e.target.closest("[data-mv]");if(!b)return;
-  const id=b.dataset.id,i=DB.prizeOrder.indexOf(id);
-  if(i<0)return;
+  const id=b.dataset.id,i=DB.prizeOrder.indexOf(id);if(i<0)return;
   const j=b.dataset.mv==="up"?i-1:i+1;
   if(j<0||j>=DB.prizeOrder.length)return;
   const t=DB.prizeOrder[i];DB.prizeOrder[i]=DB.prizeOrder[j];DB.prizeOrder[j]=t;
@@ -974,11 +1000,11 @@ $("#rebuildQueue").addEventListener("click",()=>{
 $("#copyQueue").addEventListener("click",()=>{
   const l=queueList();
   if(!l.length){toast("Очередь пуста","warn");return;}
-  copy(l.map((s,i)=>(i+1)+". "+s.name+" — "+s.count+"/8 — "+prizeOf(s.count)+" ("+mmss(s.duration)+")").join("\n"),"Список призы скопирован");
+  copy(l.map((s,i)=>(i+1)+". "+s.name+" — "+s.count+"/8 — "+prizeOf(s.count)+" ("+mmss(s.duration)+")").join("\n"),"Список призов скопирован");
 });
 $("#clearQueue").addEventListener("click",()=>{
   if(!DB.prizeOrder.length){toast("Уже пусто","warn");return;}
-  DB.prizeOrder=[];save();renderQueue();toast("Очередь очищена. Нажми «Собрать по местам», чтобы вернуть","warn");
+  DB.prizeOrder=[];save();renderQueue();toast("Очередь очищена. «Собрать по местам» вернёт её","warn");
 });
 
 /* ===================== 40 КАРТОЧЕК ===================== */
@@ -1018,7 +1044,7 @@ $("#copyPlain").addEventListener("click",()=>copy(guestURL(0),"Общая ссы
 function payload(s){return{id:s.id,name:s.name,card:s.card,count:s.count,startedAt:s.startedAt,finishedAt:s.finishedAt,
   duration:s.duration,updatedAt:s.updatedAt,design:s.design||"",answers:s.answers.map(a=>a.a),detail:s.answers.map(a=>({q:a.q,a:a.a,t:a.t}))};}
 function push(s,silent){
-  if(!DB.settings.url){s.synced=false;save();syncPill();if(!silent)toast("Демо-режим: подключи таблицу","warn");return Promise.resolve(false);}
+  if(!DB.settings.url){s.synced=false;save();syncPill();if(!silent)toast("Подключи таблицу во вкладке «Таблица»","warn");return Promise.resolve(false);}
   return fetch(DB.settings.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload(s))})
     .then(r=>r.json()).then(j=>{if(j&&j.ok){s.synced=true;save();syncPill();renderAll();if(!silent)toast("Строка в таблице обновлена");return true;}throw new Error("x");})
     .catch(()=>{s.synced=false;save();syncPill();if(!silent)toast("Таблица не ответила","err");return false;});
@@ -1028,7 +1054,7 @@ function pushAll(){
   if(!DB.settings.url){toast("Сначала подключи таблицу","warn");return;}
   if(!q.length){toast("Всё уже выгружено");return;}
   fetch(DB.settings.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({items:q.map(payload)})})
-    .then(r=>r.json()).then(j=>{if(j&&j.ok){q.forEach(s=>s.synced=true);save();renderAll();toast("Выгружено строк: "+q.length);}else throw new Error("x");})
+    .then(r=>r.json()).then(j=>{if(j&&j.ok){q.forEach(s=>s.synced=true);save();renderAll();toast("Выгружено строк: "+q.length);sfx.prize();}else throw new Error("x");})
     .catch(()=>toast("Таблица не ответила. Проверь развёртывание","err"));
 }
 function pull(){
@@ -1046,60 +1072,79 @@ function pull(){
         duration:Number(r.duration)||0,updatedAt:Number(r.updatedAt)||Date.now(),
         synced:true,source:"sheet",design:String(r.design||"")};
       const loc=DB.subs.find(s=>s.id===rec.id);
-      if(loc)Object.assign(loc,rec);else{DB.subs.push(rec);added++;ui.fresh.add(rec.id);}
+      if(loc)Object.assign(loc,rec);
+      else{DB.subs.push(rec);added++;ui.fresh.add(rec.id);if(rec.count>=5&&DB.prizeOrder.indexOf(rec.id)<0)DB.prizeOrder.push(rec.id);}
     });
     save();
     if(added){sfx.ping();toast("Новых карточек из таблицы: "+added,"info");}
     return true;
   }).catch(()=>false);
 }
+function readLocal(){
+  const fresh=load();
+  const sig=x=>x.subs.map(s=>s.id+":"+s.updatedAt+":"+s.count).join("|");
+  if(sig(fresh)!==sig(DB)){
+    const known=new Set(DB.subs.map(s=>s.id));
+    fresh.subs.forEach(s=>{if(!known.has(s.id))ui.fresh.add(s.id);});
+    const added=fresh.subs.filter(s=>!known.has(s.id)).length;
+    DB=fresh;
+    if(added){sfx.ping();toast("Новых карточек: "+added,"info");}
+    renderAll();
+  }
+}
 function refresh(manual){
-  if(!DB.settings.url){if(manual)toast("Демо-режим: данные в этом браузере","info");renderAll();return;}
-  pull().then(ok=>{if(manual)toast(ok?"Лента обновлена":"Таблица не ответила",ok?"info":"warn");renderAll();});
+  if(!DB.settings.url){readLocal();if(manual)toast("Локальная лента обновлена","info");renderAll();return;}
+  pull().then(ok=>{if(manual)toast(ok?"Лента обновлена из таблицы":"Таблица не ответила",ok?"info":"warn");renderAll();});
 }
 function syncPill(){
   const p=$("#syncPill"),q=DB.subs.filter(s=>!s.synced).length;
-  p.classList.remove("live","queue","demo");
-  if(!DB.settings.url){p.classList.add("demo");$("#syncTxt").textContent="Демо-режим";}
+  p.classList.remove("live","queue","local");
+  if(!DB.settings.url){p.classList.add("local");$("#syncTxt").textContent="Локально";}
   else if(q){p.classList.add("queue");$("#syncTxt").textContent="Очередь: "+q;}
   else{p.classList.add("live");$("#syncTxt").textContent="Таблица на связи";}
 }
 $("#syncPill").addEventListener("click",()=>{if(!DB.settings.url)pane("setup");else refresh(true);});
 let refT=null;
-function resetRefresh(){clearInterval(refT);refT=setInterval(()=>{if(unlocked)refresh(false);},DB.settings.refresh*1000);}
+function resetRefresh(){
+  clearInterval(refT);
+  if(!DB.settings.live)return;
+  refT=setInterval(()=>{if(unlocked)refresh(false);},DB.settings.refresh*1000);
+}
 setInterval(()=>{const q=DB.subs.filter(s=>!s.synced);if(DB.settings.url&&q.length)q.slice(0,4).forEach(s=>push(s,true));},20000);
+window.addEventListener("storage",e=>{if(e.key===KEY&&unlocked){DB=load();renderAll();}});
+window.addEventListener("online",()=>{if(DB.settings.url&&unlocked)refresh(false);});
 
 /* ===================== НАСТРОЙКИ ===================== */
 function renderSetup(){
-  $("#setUrl").value=DB.settings.url;$("#setPin").value=DB.settings.pin;
-  $("#setGuests").value=DB.settings.guests;$("#setDemo").checked=DB.settings.demo;
+  $("#setUrl").value=DB.settings.url;$("#setPin").value=DB.settings.pin;$("#setGuests").value=DB.settings.guests;
   $("#scriptCode").textContent=SCRIPT;$("#guestLink").textContent=guestURL(0);
   const c=$("#connState");
-  if(DB.settings.url){c.className="banner ok";c.textContent="Адрес сохранён. Ответы гостей уходят в лист «Ответы».";}
-  else{c.className="banner warn";c.textContent="Демо-режим: ответы хранятся в этом браузере и готовы к выгрузке.";}
+  if(DB.settings.url){c.className="banner ok";c.textContent="Адрес сохранён. Ответы гостей уходят в лист «Ответы», пульт читает его каждые "+DB.settings.refresh+" с.";}
+  else{c.className="banner warn";c.textContent="Таблица не подключена. Ответы видны только на этом устройстве и никуда не отправляются.";}
 }
 $("#saveUrl").addEventListener("click",()=>{
   const v=$("#setUrl").value.trim();
   if(v&&!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)){toast("Нужен URL вида https://script.google.com/…/exec","warn");sfx.err();return;}
-  DB.settings.url=v;DB.settings.demo=!v;save();renderSetup();renderAll();toast(v?"Таблица подключена":"Демо-режим включён");
+  DB.settings.url=v;save();renderSetup();renderAll();
+  toast(v?"Таблица подключена":"Таблица отключена");
+  if(v){sfx.prize();pull().then(()=>renderAll());}
 });
+$("#offUrl").addEventListener("click",()=>{DB.settings.url="";save();renderSetup();renderAll();toast("Таблица отключена","warn");});
 $("#testUrl").addEventListener("click",()=>{
-  if(!DB.settings.url){toast("Сначала сохрани URL","warn");return;}
+  const u=$("#setUrl").value.trim()||DB.settings.url;
+  if(!u){toast("Сначала вставь URL","warn");return;}
   toast("Проверяем связь…","info");
-  pull().then(ok=>{toast(ok?"Связь есть, лист читается":"Не удалось прочитать лист",ok?"info":"err");renderAll();});
+  fetch(u+"?t="+Date.now()).then(r=>r.json()).then(j=>{
+    if(j&&j.ok){toast("Связь есть. В листе строк: "+(j.rows?j.rows.length:0));sfx.prize();}
+    else throw new Error("x");
+  }).catch(()=>{toast("Не удалось прочитать лист. Проверь доступ «Все»","err");sfx.err();});
 });
 $("#pushAll").addEventListener("click",pushAll);
 $("#copyScript").addEventListener("click",()=>copy(SCRIPT,"Код Apps Script скопирован"));
 $("#saveSettings").addEventListener("click",()=>{
   DB.settings.pin=($("#setPin").value.trim()||"2027").slice(0,8);
   DB.settings.guests=clamp(parseInt($("#setGuests").value,10)||37,4,200);
-  DB.settings.demo=$("#setDemo").checked;
   save();renderAll();toast("Настройки сохранены");
-});
-$("#reseed").addEventListener("click",()=>{
-  undoStore={type:"subs",data:DB.subs.slice()};
-  DB.subs=seed(22);DB.prizeOrder=DB.subs.filter(s=>s.count>=5).map(s=>s.id);
-  save();renderAll();showUndo("Демо-лента пересобрана");sfx.prize();
 });
 $("#wipe").addEventListener("click",()=>{
   if(!DB.subs.length){toast("Уже пусто","warn");return;}
@@ -1109,6 +1154,7 @@ $("#wipe").addEventListener("click",()=>{
 $("#copyLink").addEventListener("click",()=>copy(guestURL(0),"Ссылка для гостей скопирована"));
 $("#csvBtn").addEventListener("click",()=>{
   const l=filtered();
+  if(!l.length){toast("Нечего выгружать","warn");return;}
   const head=["Имя","Карточка","Тема","Дизайн","Ответов","Начало","Финиш","Секунды","В таблице","A1","A2","A3","A4","A5","A6","A7","A8"];
   const rows=l.map(s=>[s.name,s.card,themeOf(s.card).n,s.design||"",s.count,
     new Date(s.startedAt).toLocaleString("ru-RU"),new Date(s.finishedAt).toLocaleString("ru-RU"),
@@ -1119,31 +1165,6 @@ $("#csvBtn").addEventListener("click",()=>{
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   toast("CSV выгружен: "+l.length+" строк");
 });
-
-/* ===================== ДЕМО-ПОТОК ===================== */
-setInterval(()=>{
-  if(!DB.settings.flow||!DB.settings.demo||DB.settings.url||!unlocked)return;
-  if(DB.subs.length>=34)return;
-  const used=new Set(DB.subs.map(s=>s.name)),free=ROSTER.filter(n=>!used.has(n));
-  if(!free.length)return;
-  const name=free[Math.floor(Math.random()*free.length)];
-  const uc=new Set(DB.subs.map(s=>s.card));
-  let card=1+Math.floor(Math.random()*CARD_COUNT),g=0;
-  while(uc.has(card)&&g++<60)card=1+Math.floor(Math.random()*CARD_COUNT);
-  const items=cardItems(card),count=3+Math.floor(Math.random()*6);
-  const duration=(3+Math.floor(Math.random()*14))*60+Math.floor(Math.random()*59);
-  const fin=Date.now(),st=fin-duration*1000,pool=ROSTER.filter(x=>x!==name);
-  const answers=items.map((q,k)=>{
-    if(k<count){const who=pool.splice(Math.floor(Math.random()*pool.length),1)[0]||ROSTER[k%ROSTER.length];
-      return{q,a:who,t:st+Math.floor((k+1)*duration*1000/(count+1))};}
-    return{q,a:"",t:0};});
-  const s={id:nid(),name,card,answers,count,startedAt:st,finishedAt:fin,duration,updatedAt:fin,
-    synced:false,source:"demo",design:FAM_PREVIEW[Math.floor(Math.random()*8)].n};
-  DB.subs.unshift(s);ui.fresh.add(s.id);
-  if(count>=5)DB.prizeOrder.push(s.id);
-  save();sfx.ping();renderAll();
-  toast(name+" отправил карточку №"+card+" · "+count+"/8","info");
-},14000);
 
 /* ===================== ЗВУК / АКЦЕНТ ===================== */
 function syncSound(){
@@ -1157,6 +1178,7 @@ function accent(){const a=ACCENTS.find(x=>x.id===DB.settings.accent)||ACCENTS[0]
 /* ===================== СТАРТ ===================== */
 accent();syncSound();syncPill();
 $("#guestOpen").href=new URL("index.html",location.href).href;
+setInterval(()=>{if(unlocked&&DB.settings.live&&!DB.settings.url)readLocal();},4000);
 setInterval(()=>{if(unlocked&&ui.pane==="feed")renderTable(filtered());},60000);
 setTimeout(()=>$("#pinInput").focus(),200);
 </script>
